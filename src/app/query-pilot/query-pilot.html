@@ -1,0 +1,67 @@
+<div class="query-pilot-container">
+  <header class="header">
+    <h1>QueryPilot</h1>
+    <p>AI-powered SQL query generator for developers</p>
+  </header>
+
+  <section class="card">
+    <label for="prompt">Ask your data question</label>
+
+    <textarea
+      id="prompt"
+      [(ngModel)]="userPrompt"
+      placeholder="Example: Show top 5 customers by total sales"
+      rows="4">
+    </textarea>
+
+    <div class="actions">
+      <button (click)="generateSql()" [disabled]="isGenerating">
+        {{ isGenerating ? 'Generating...' : 'Generate SQL' }}
+      </button>
+
+      <button class="secondary" (click)="clear()">
+        Clear
+      </button>
+    </div>
+  </section>
+
+  <section class="grid" *ngIf="generatedSql">
+    <div class="card">
+      <h2>Generated SQL</h2>
+
+      <pre><code>{{ generatedSql }}</code></pre>
+
+      <button (click)="runQuery()" [disabled]="isRunning">
+        {{ isRunning ? 'Running...' : 'Run Query' }}
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Explanation</h2>
+      <p>{{ explanation }}</p>
+
+      <h3>Chart Suggestion</h3>
+      <p>{{ chartSuggestion }}</p>
+    </div>
+  </section>
+
+  <section class="card" *ngIf="result">
+    <h2>Query Results</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th *ngFor="let col of result.columns">{{ col }}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let row of result.rows">
+          <td *ngFor="let col of result.columns">
+            {{ row[col] }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
